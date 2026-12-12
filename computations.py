@@ -8,6 +8,10 @@ LENS_RESULT_FIELDS = [
     # Служебные поля (можно не показывать в GUI)
     ("tf_name", str,"TF", str),           # None in header = do not display
     ("tf_type", str, None, None),
+    ("material", str, None, None),
+    ("delta", float, None, None),
+    ("beta", Optional[float], None, None),
+    ("mu", float, None, None),
     ("block_index", int, 'Block', lambda x: f"Block {x}"),
     ("is_last_in_block", bool, None, None),
     ("is_last_in_tf", bool, None, None),
@@ -408,6 +412,10 @@ class Calculator:
                 'index': i + 1,
                 'position': state.z + t,
                 'R': R,
+                'material': lens_conf.get('material', 'Unknown'),
+                'delta': delta,
+                'beta': lens_conf.get('betta'),
+                'mu': mu,
                 'L1': L1,
                 'L2': L2,
                 'F': F,
